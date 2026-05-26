@@ -1,5 +1,5 @@
 // Settings state — shared across components via Svelte 5 $state rune
-import type { Voice } from '$lib/api/tts';
+import type { Voice } from '$lib/api/constants';
 
 function createSettingsStore() {
 	let ttsEnabled = $state(true);

@@ -1,4 +1,6 @@
 // Memory source aggregator — pulls from Mnemosyne REST + brain filesystem + agentmemory MCP
+// NOTE: Brain filesystem reads are handled server-side via /api/memory.
+// This file is browser-safe and must NOT import fs or child_process.
 
 export interface MemoryEntry {
 	id: string;
@@ -13,9 +15,11 @@ export interface MemoryEntry {
 	filePath?: string;
 }
 
-// Windows host IP (WSL perspective) — agentmemory REST API
+// Browser-safe constants
+// mnemosyne/agentmemory URLs are local network IPs — browser fetches them directly
+// On Vercel these will fail gracefully (try/catch returns [])
+
 const MNEMOSYNE_URL = 'http://172.23.128.1:3113';
-const BRAIN_DIR = '/home/trevo/brain';
 const AGENTMEMORY_KEY = 'trevor-hermes-memory-2026';
 
 async function fetchMnemosyne(): Promise<MemoryEntry[]> {
@@ -87,50 +91,24 @@ async function fetchAgentMemory(): Promise<MemoryEntry[]> {
 	return [];
 }
 
-async function readBrainFiles(dir: string, basePath: string = ''): Promise<MemoryEntry[]> {
-	const entries: MemoryEntry[] = [];
+async function fetchBrainFromServer(): Promise<MemoryEntry[]> {
+	// Brain filesystem reads are handled server-side via /api/memory
+	// This avoids any fs imports in the browser bundle
 	try {
-		const { readdirSync, readFileSync, statSync } = await import('fs');
-		const files = readdirSync(dir, { withFileTypes: true });
-		for (const file of files) {
-			const fullPath = `${dir}/${file.name}`;
-			if (file.isDirectory()) {
-				const sub = await readBrainFiles(fullPath, basePath || file.name);
-				entries.push(...sub);
-			} else if (file.name.endsWith('.md')) {
-				try {
-					const content = readFileSync(fullPath, 'utf-8');
-					const body = content.replace(/^#.*\n/, '').trim();
-					const id = `brain:${Buffer.from(fullPath).toString('base64').slice(0, 16)}`;
-					const stat = statSync(fullPath);
-					const updatedAt = stat.mtime.toISOString();
-					const concepts = basePath
-						? [basePath, ...file.name.replace('.md', '').split('-')]
-						: [file.name.replace('.md', '')];
-					entries.push({
-						id,
-						content: body.slice(0, 2000),
-						title: body.split('\n')[0]?.replace(/^#*\s*/, '').slice(0, 80) || file.name,
-						source: 'brain',
-						type: 'note',
-						concepts,
-						connections: [],
-						strength: 5,
-						updatedAt,
-						filePath: fullPath,
-					});
-				} catch { /* skip unreadable files */ }
-			}
-		}
-	} catch { /* skip unreadable dirs */ }
-	return entries;
+		const res = await fetch('/api/memory?source=brain&limit=500');
+		if (!res.ok) return [];
+		const data = await res.json() as { memories?: MemoryEntry[] };
+		return data.memories ?? [];
+	} catch {
+		return [];
+	}
 }
 
 export async function fetchAllMemorySources(): Promise<MemoryEntry[]> {
 	const [mnemo, agentmem, brain] = await Promise.all([
 		fetchMnemosyne(),
 		fetchAgentMemory(),
-		readBrainFiles(BRAIN_DIR),
+		fetchBrainFromServer(),
 	]);
 
 	// Deduplicate by first 120 chars of content

@@ -4,6 +4,7 @@ import { readdirSync, statSync } from 'fs';
 import { join } from 'path';
 
 const HERMES_PROFILES = '/home/trevo/.hermes/profiles';
+const IS_VERCEL = process.env.VERCEL === 'true' || process.env.AWS_REGION !== undefined;
 
 function json(data: unknown, init?: ResponseInit): Response {
 	return new Response(JSON.stringify(data), {
@@ -17,6 +18,9 @@ function json(data: unknown, init?: ResponseInit): Response {
 }
 
 export const GET: RequestHandler = async () => {
+	if (IS_VERCEL) {
+		return json({ error: 'Profiles not available on cloud deployment' }, { status: 503 });
+	}
 	try {
 		const raw = execSync(`ls -1 ${HERMES_PROFILES}`, { encoding: 'utf8' });
 		const names = raw.trim().split('\n').filter(Boolean);
@@ -54,6 +58,9 @@ export const GET: RequestHandler = async () => {
 };
 
 export const POST: RequestHandler = async ({ request }) => {
+	if (IS_VERCEL) {
+		return json({ error: 'Profiles not available on cloud deployment' }, { status: 503 });
+	}
 	try {
 		const { name } = await request.json() as { name?: string };
 		if (!name || !/^[a-z0-9-]+$/.test(name)) {
@@ -67,6 +74,9 @@ export const POST: RequestHandler = async ({ request }) => {
 };
 
 export const DELETE: RequestHandler = async ({ request }) => {
+	if (IS_VERCEL) {
+		return json({ error: 'Profiles not available on cloud deployment' }, { status: 503 });
+	}
 	try {
 		const name = request.url.includes('name=')
 			? new URL(request.url).searchParams.get('name')

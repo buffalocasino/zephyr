@@ -4,7 +4,7 @@
 	import { chatStore } from '$lib/stores/chat.svelte';
 	import { notificationStore } from '$lib/stores/notifications.svelte';
 	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { TTS_VOICES } from '$lib/api/tts';
+	import { TTS_VOICES } from '$lib/api/constants';
 	import { voiceStore } from '$lib/stores/voice.svelte';
 
 	let connected = $state(false);

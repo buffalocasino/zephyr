@@ -3,6 +3,7 @@ import type { RequestHandler } from './$types';
 
 const GATEWAY_INTERNAL = 'http://127.0.0.1:8642';
 const API_KEY = 'hermes-zephyr-2026';
+const IS_VERCEL = process.env.VERCEL === 'true' || process.env.AWS_REGION !== undefined;
 
 interface PushPayload {
 	subscription: {
@@ -18,6 +19,9 @@ interface PushPayload {
 }
 
 export const POST: RequestHandler = async ({ request }) => {
+	if (IS_VERCEL) {
+		return json({ error: 'Push notifications not available on cloud deployment' }, { status: 503 });
+	}
 	let payload: PushPayload;
 	try {
 		payload = await request.json();

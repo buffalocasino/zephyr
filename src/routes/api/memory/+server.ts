@@ -4,6 +4,7 @@ import { json } from '@sveltejs/kit';
 const AGENTMEMORY_URL = 'http://172.23.128.1:3113';
 const AGENTMEMORY_KEY = 'trevor-hermes-memory-2026';
 const BRAIN_DIR = '/home/trevo/brain';
+const IS_VERCEL = process.env.VERCEL === 'true' || process.env.AWS_REGION !== undefined;
 
 export const GET: RequestHandler = async ({ url }) => {
 	const limit = parseInt(url.searchParams.get('limit') || '500');
@@ -15,11 +16,11 @@ export const GET: RequestHandler = async ({ url }) => {
 		// Fetch brain filesystem (server-side only — can't do this from browser)
 		const brain = await readBrainFiles(BRAIN_DIR);
 
-		const all = [...agentmem, ...brain];
+		const all = [...agentmem, ...brain] as Array<{ content: string; strength: number; updatedAt: string }>;
 
 		// Deduplicate by first 120 chars of content
 		const seen = new Set<string>();
-		const deduped = [];
+		const deduped: typeof all = [];
 		for (const m of all) {
 			const key = m.content.slice(0, 120).toLowerCase();
 			if (!seen.has(key)) {

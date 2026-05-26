@@ -5,6 +5,9 @@ import { unlink } from 'fs/promises';
 import { tmpdir } from 'os';
 import path from 'path';
 
+// On Vercel (read-only filesystem, no edge-tts), gracefully degrade
+const IS_VERCEL = process.env.VERCEL === 'true' || process.env.AWS_REGION !== undefined;
+
 const EDGE_VOICE_MAP: Record<string, string> = {
   Chloe:  'en-GB-SoniaNeural',
   Mia:    'en-US-AriaNeural',
@@ -65,8 +68,11 @@ async function runPiper(text: string): Promise<Uint8Array> {
 }
 
 export const POST: RequestHandler = async ({ request }) => {
-  try {
-    const { text = '', voice = 'Chloe' } = await request.json();
+	if (IS_VERCEL) {
+		return json({ error: 'TTS not available on cloud deployment' }, { status: 503 });
+	}
+	try {
+		const { text = '', voice = 'Chloe' } = await request.json();
 
     if (!text) {
       return json({ error: 'text required' }, { status: 400 });

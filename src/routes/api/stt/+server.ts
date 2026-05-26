@@ -4,8 +4,13 @@ import { tmpdir } from 'os';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
+const IS_VERCEL = process.env.VERCEL === 'true' || process.env.AWS_REGION !== undefined;
+
 export const POST: RequestHandler = async ({ request }) => {
-  let formData: FormData;
+	if (IS_VERCEL) {
+		return json({ error: 'STT not available on cloud deployment' }, { status: 503 });
+	}
+	let formData: FormData;
   try {
     formData = await request.formData();
   } catch {
