@@ -16,34 +16,14 @@
 	let loading = $state(true);
 	let deleting = $state<string | null>(null);
 
-	const HERMES_PROFILES = '/home/trevo/.hermes/profiles';
-	const CURRENT_PROFILE = 'default'; // TODO: detect actual active profile
-
 	async function loadProfiles() {
 		loading = true;
-		const r = await fetch('/api/profiles/list', { credentials: 'include' });
+		const r = await fetch('/api/profiles', { credentials: 'include' });
 		if (r.ok) {
 			profiles = await r.json();
 		} else {
-			// Fallback: exec ls directly
-			const res = await import('child_process').then(cp =>
-				cp.execSync(`ls -1 ${HERMES_PROFILES}`, { encoding: 'utf8' })
-			);
-			const names = res.trim().split('\n').filter(Boolean);
-			profiles = await Promise.all(names.map(async name => {
-				const p = `${HERMES_PROFILES}/${name}`;
-				const stat = await import('fs').then(fs => fs.promises.stat(p));
-				const memCount = await import('fs').then(() => 0).catch(() => 0);
-				const skillsCount = await import('fs').then(() => 0).catch(() => 0);
-				return {
-					name,
-					path: p,
-					isDefault: name === 'default',
-					created: stat.birthtime.toLocaleDateString(),
-					memoryCount: memCount,
-					skillsCount: skillsCount
-				};
-			}));
+			// Server-side endpoint failed; profiles list is unavailable
+			profiles = [];
 		}
 		loading = false;
 	}
@@ -52,8 +32,12 @@
 		const name = newProfileName.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
 		if (!name) return;
 		try {
-			const { execSync } = await import('child_process');
-			execSync(`cp -r ${HERMES_PROFILES}/default ${HERMES_PROFILES}/${name}`);
+			const r = await fetch('/api/profiles/create', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ name })
+			});
+			if (!r.ok) throw new Error('Create failed');
 			showNewModal = false;
 			newProfileName = '';
 			await loadProfiles();
@@ -66,8 +50,10 @@
 		if (!confirm(`Delete profile "${name}"? This cannot be undone.`)) return;
 		deleting = name;
 		try {
-			const { execSync } = await import('child_process');
-			execSync(`rm -rf ${HERMES_PROFILES}/${name}`);
+			const r = await fetch(`/api/profiles?name=${encodeURIComponent(name)}`, {
+				method: 'DELETE'
+			});
+			if (!r.ok) throw new Error('Delete failed');
 			await loadProfiles();
 		} catch (e) {
 			console.error('Failed to delete:', e);
@@ -89,14 +75,14 @@
 	{:else}
 		<div class="profile-grid">
 			{#each profiles as p}
-				<div class="profile-card" class:active={p.name === CURRENT_PROFILE}>
+				<div class="profile-card" class:active={p.name === 'default'}>
 					<div class="card-header">
 						<div class="profile-icon">{p.name[0].toUpperCase()}</div>
 						<div class="profile-info">
 							<div class="profile-name">{p.name}</div>
 							<div class="profile-date">Created {p.created}</div>
 						</div>
-						{#if p.name === CURRENT_PROFILE}
+						{#if p.name === 'default'}
 							<span class="badge-active">Active</span>
 						{/if}
 					</div>
@@ -113,7 +99,7 @@
 					</div>
 
 					<div class="card-actions">
-						<button class="btn-ghost" disabled={p.name === CURRENT_PROFILE}>Switch</button>
+						<button class="btn-ghost" disabled={p.name === 'default'}>Switch</button>
 						{#if !p.isDefault}
 							<button
 								class="btn-danger"
