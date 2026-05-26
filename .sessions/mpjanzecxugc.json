@@ -1,0 +1,28 @@
+{
+  "id": "mpjanzecxugc",
+  "title": "simple test 1",
+  "messages": [
+    {
+      "role": "user",
+      "content": "simple test 1",
+      "timestamp": 1779597940980
+    },
+    {
+      "role": "assistant",
+      "content": "pong",
+      "timestamp": 1779597942970
+    },
+    {
+      "role": "user",
+      "content": "/voice tts",
+      "timestamp": 1779597986602
+    },
+    {
+      "role": "assistant",
+      "content": "\n\n\n\n`/voice tts` enables always-mode: every response gets TTS output, not just voice messages. The response is spoken aloud via the configured TTS provider (Edge TTS by default).",
+      "timestamp": 1779597991822
+    }
+  ],
+  "created_at": 1779597943019,
+  "updated_at": 1779597991883
+}

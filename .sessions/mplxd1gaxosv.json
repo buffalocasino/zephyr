@@ -1,0 +1,18 @@
+{
+  "id": "mplxd1gaxosv",
+  "title": "How do I set myself up so that I can get my siphon truth blo…",
+  "messages": [
+    {
+      "role": "user",
+      "content": "How do I set myself up so that I can get my siphon truth blog articles linked where it has like a picture on Facebook when they click the link it'll be like a picture",
+      "timestamp": 1779756993946
+    },
+    {
+      "role": "assistant",
+      "content": "You already have Open Graph meta tags set up correctly on the article pages (`og:title`, `og:description`, `og:image`, `og:image:width`, `og:image:height`, `twitter:card`). The image at `https://siphonedtruth.online/covers/st-55e9031ce72b.jpg` is a real 1280x720 JPEG — the correct dimensions for Facebook link previews.\n\n**What's likely happening:** Facebook caches link previews. When you paste a URL, it shows whatever it last scraped — which might be blank if the article is new or if Facebook hasn't scraped it yet.\n\n**Fix: Force Facebook to scrape**\n\n1. Go to [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)\n2. Paste your article URL (e.g. `https://siphonedtruth.online/article/st-55e9031ce72b`)\n3. Click \"Debug\" — it shows what Facebook sees and whether the image is detected\n4. Hit \"Scrape Again\" if the preview looks wrong\n\n**Why this matters:** Facebook won't re-scrape a URL unless you explicitly tell it to, or unless enough time has passed. New articles almost always need a manual scrape.\n\n**One more thing to check:** If the article page itself returns an error for the crawler (e.g., server-side rendering delay, a redirect, or authentication requirement), Facebook sees a blank page and no image. The Sharing Debugger will tell you exactly what's failing.",
+      "timestamp": 1779757028433
+    }
+  ],
+  "created_at": 1779757028494,
+  "updated_at": 1779757028494
+}

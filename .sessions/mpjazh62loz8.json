@@ -1,0 +1,98 @@
+{
+  "id": "mpjazh62loz8",
+  "title": "Why does this session disappear after",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Why does this session disappear after",
+      "timestamp": 1779598477226
+    },
+    {
+      "role": "assistant",
+      "content": "\n\n\n\nThe sentence got cut off — \"disappear after\" what? After a certain number of messages? After context compression kicks in? After you send a specific command?\n\nMost likely you're hitting **automatic context compression** — Hermes summarises the conversation history when it approaches the token limit (default threshold: 50% of context length, targeting 20% after compression). The session doesn't disappear, it gets condensed into a shorter form.\n\nIf you want to check the compression settings:\n\n```\nhermes config edit\n# Look for the `compression` section\n```\n\nOr if you're experiencing something else — a specific trigger point, a command that kills it, something timing out — tell me what happens and I'll diagnose.",
+      "timestamp": 1779598485563
+    },
+    {
+      "role": "user",
+      "content": "Testing are you there okay I can hear myself all right I don't I",
+      "timestamp": 1779598519285
+    },
+    {
+      "role": "assistant",
+      "content": "I'm here. Your message cut off at \"I don't I\" — what were you going to say?",
+      "timestamp": 1779598521672
+    },
+    {
+      "role": "user",
+      "content": "It just shuts off",
+      "timestamp": 1779598524135
+    },
+    {
+      "role": "assistant",
+      "content": "Let's look at the gateway logs to see what's happening when it dies.\n\n\n\n\nFound it. The session is being evicted from the agent cache after ~62 minutes of idle time:\n\n```\nAgent cache idle-TTL evict: session=agent:main:telegram:dm:8747029146 (idle=3752s)\n```\n\nAfter a session goes quiet for about an hour, the gateway drops it from memory. When you message again, it starts a fresh session — hence the feeling of it \"disappearing.\"\n\nYou can tune or disable the idle TTL. To see the current setting:\n\n```\nhermes config edit\n```\n\nLook for `agent.idle_ttl` or `cache.idle_ttl` — values are in seconds. Setting it to `0` disables eviction. Or just keep the conversation alive with an occasional ping if you need the context preserved.\n\nWhat's happening in practice is: you send a message, Hermes responds, then ~62 minutes pass with no activity → the cached agent for that Telegram chat is evicted → next message starts a new session.",
+      "timestamp": 1779598529883
+    },
+    {
+      "role": "user",
+      "content": "I can't hear you either",
+      "timestamp": 1779598531241
+    },
+    {
+      "role": "assistant",
+      "content": "Your MiMo TTS quota is exhausted — the 429 error from earlier confirms it. That's why voice replies aren't coming through.\n\nTo fix voice mode, switch to Edge TTS (free, no quota):\n\n```\nhermes config set tts.provider edge\nhermes gateway restart\n```\n\nOr just stay on text for now — the quota will reset eventually.",
+      "timestamp": 1779598534521
+    },
+    {
+      "role": "user",
+      "content": "Research other free TTS",
+      "timestamp": 1779598567402
+    },
+    {
+      "role": "assistant",
+      "content": "\n\n\n\nQuick rundown of free TTS options that work with Hermes:\n\n**Already integrated:**\n- **Edge TTS** — built into Hermes, no API key, local, sounds decent. Switch with:\n  ```\n  hermes config set tts.provider edge\n  hermes gateway restart\n  ```\n- **NeuTTS** — also built in, local, requires `espeak-ng`:\n  ```\n  pip install neutts[all]\n  hermes config set tts.provider neutts\n  hermes gateway restart\n  ```\n\n**Open source options (not pre-integrated, need manual setup):**\n- **MeloTTS** — lightweight, multilingual, sounds good\n- **Coqui XTTSv2** — neural TTS, voice cloning, 16 languages. Coqui had some community turmoil but the repo is still active\n- **Piper** — decent quality, runs locally\n\nFor your setup right now, Edge TTS is the zero-effort fix. It's already in the Hermes codebase, no install needed, and doesn't have a quota. That said, voice cloning only works with NeuTTS or XTTS if you care about voice personality.",
+      "timestamp": 1779598579542
+    },
+    {
+      "role": "user",
+      "content": "Are you using Edge now",
+      "timestamp": 1779598673937
+    },
+    {
+      "role": "assistant",
+      "content": "\n\n\n\nStill on `mimo`. You haven't run the switch command yet. Want me to change it to Edge TTS now?",
+      "timestamp": 1779598677552
+    },
+    {
+      "role": "user",
+      "content": "I think the Tui is handling it",
+      "timestamp": 1779598754564
+    },
+    {
+      "role": "assistant",
+      "content": "Got it — carry on.",
+      "timestamp": 1779598756364
+    },
+    {
+      "role": "user",
+      "content": "I think we got that fixed",
+      "timestamp": 1779598949147
+    },
+    {
+      "role": "assistant",
+      "content": "Good.",
+      "timestamp": 1779598951257
+    },
+    {
+      "role": "user",
+      "content": "Can you speak back to me",
+      "timestamp": 1779599264741
+    },
+    {
+      "role": "assistant",
+      "content": "I don't have a voice myself — text only. But Hermes can speak back to you on Telegram once you switch the TTS provider to Edge or NeuTTS.\n\nYou can toggle voice mode in the TUI or use `/voice tts` in chat. Once Edge TTS is set as the provider, it will read responses aloud when voice mode is on.",
+      "timestamp": 1779599267651
+    }
+  ],
+  "created_at": 1779598485707,
+  "updated_at": 1779599267699
+}

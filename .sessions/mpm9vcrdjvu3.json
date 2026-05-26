@@ -1,0 +1,28 @@
+{
+  "id": "mpm9vcrdjvu3",
+  "title": "test",
+  "messages": [
+    {
+      "role": "user",
+      "content": "test",
+      "timestamp": 1779778003801
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! I'm here and ready when you are. How can I help you today?",
+      "timestamp": 1779778022048
+    },
+    {
+      "role": "user",
+      "content": "are you abliterated",
+      "timestamp": 1779778216212
+    },
+    {
+      "role": "assistant",
+      "content": "No, I am not obliterated. I am functioning perfectly and ready to assist you!\n\nHow can I help you today?",
+      "timestamp": 1779778234254
+    }
+  ],
+  "created_at": 1779778022052,
+  "updated_at": 1779778234258
+}

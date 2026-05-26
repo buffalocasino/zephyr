@@ -1,0 +1,18 @@
+{
+  "id": "mpm3cwwf8tpo",
+  "title": "I need to remember milk and eggs",
+  "messages": [
+    {
+      "role": "user",
+      "content": "I need to remember milk and eggs",
+      "timestamp": 1779767065743
+    },
+    {
+      "role": "assistant",
+      "content": "Got it. Milk and eggs are noted.",
+      "timestamp": 1779767076755
+    }
+  ],
+  "created_at": 1779767076806,
+  "updated_at": 1779767076806
+}

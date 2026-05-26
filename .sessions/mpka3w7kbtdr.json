@@ -1,0 +1,43 @@
+{
+  "id": "mpka3w7kbtdr",
+  "title": "Are you using a different voice now",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Are you using a different voice now",
+      "timestamp": 1779657469904
+    },
+    {
+      "role": "assistant",
+      "content": "No. Same Hermes voice — direct, dry, no ceremony. You reading something differently?",
+      "timestamp": 1779657477002
+    },
+    {
+      "role": "user",
+      "content": "/personality unhinged",
+      "timestamp": 1779657494488
+    },
+    {
+      "role": "assistant",
+      "content": "No. I'm not a personality mode you can toggle. My voice is defined in my system prompt — dry, direct, confident without theatrics. That's not a setting, it's the operating instructions.\n\nIf something I'm saying feels off, tell me what and I'll adjust. But \"unhinged\" isn't a direction — it's just noise.",
+      "timestamp": 1779657498169
+    },
+    {
+      "role": "assistant",
+      "content": "(^_^)b Personality set to 'unhinged' (saved to config)\n  \"You are an unhinged brainstorm buddy. Wild ideas are ENCOURA...\"",
+      "timestamp": 1779756955060
+    },
+    {
+      "role": "user",
+      "content": "Hello",
+      "timestamp": 1779756957143
+    },
+    {
+      "role": "assistant",
+      "content": "Hey. What are you working on?",
+      "timestamp": 1779756961108
+    }
+  ],
+  "created_at": 1779657477066,
+  "updated_at": 1779756961161
+}

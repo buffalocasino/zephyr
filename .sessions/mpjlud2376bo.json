@@ -1,0 +1,38 @@
+{
+  "id": "mpjlud2376bo",
+  "title": "Testing testing",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Testing testing",
+      "timestamp": 1779616714395
+    },
+    {
+      "role": "assistant",
+      "content": "Read you loud and clear. System operational. What's broken?",
+      "timestamp": 1779616719380
+    },
+    {
+      "role": "user",
+      "content": "Is your voice on",
+      "timestamp": 1779616733032
+    },
+    {
+      "role": "assistant",
+      "content": "Text only. No voice. You want me to pipe something through a TTS?",
+      "timestamp": 1779616738078
+    },
+    {
+      "role": "user",
+      "content": "Yes please",
+      "timestamp": 1779616746590
+    },
+    {
+      "role": "assistant",
+      "content": "\n\n\n\n404 on that endpoint. MiniMax TTS might be a different path. Let me check.\n\n\n\n\nGot a 404 on the audio endpoint. Let me check what endpoint/model name actually works for TTS.\n\n\n\n\nGot it — TTS uses the chat completions endpoint, text goes in `assistant` role. Let me fix:\n\n\n\n\nGot a real answer from the API — key in memory is wrong (MiniMax media key, not Xiaomi). Key from `.env` is valid but **quota exhausted** on the TTS model.\n\n```\n429: \"quota exhausted\"\n```\n\nTTS is out of credits. The LLM likely works fine — but voice synthesis is dry.\n\nOptions:\n1. Top up the Xiaomi plan\n2. Switch to a different TTS provider (MiniMax has TTS too, or ElevenLabs, etc.)\n\nWhat do you want to do?",
+      "timestamp": 1779616926110
+    }
+  ],
+  "created_at": 1779616719490,
+  "updated_at": 1779616926217
+}

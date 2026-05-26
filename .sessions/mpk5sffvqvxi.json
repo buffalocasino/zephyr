@@ -1,0 +1,28 @@
+{
+  "id": "mpk5sffvqvxi",
+  "title": "Hello hello can you understand me are we in live mode now",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello hello can you understand me are we in live mode now",
+      "timestamp": 1779650216491
+    },
+    {
+      "role": "assistant",
+      "content": "Yep, live and listening. What do you need?",
+      "timestamp": 1779650221613
+    },
+    {
+      "role": "user",
+      "content": "Hello testing voice response speak to me",
+      "timestamp": 1779650317531
+    },
+    {
+      "role": "assistant",
+      "content": "Text-only here. No voice in this session — you'd need the Telegram gateway or one of the voice-configured channels for audio responses.\n\nWhat do you need?",
+      "timestamp": 1779650327715
+    }
+  ],
+  "created_at": 1779650221810,
+  "updated_at": 1779650327913
+}

@@ -1,0 +1,98 @@
+{
+  "id": "mpk8pocy3nc2",
+  "title": "Hello can you hear me",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello can you hear me",
+      "timestamp": 1779655126930
+    },
+    {
+      "role": "assistant",
+      "content": "Yes. What's up?",
+      "timestamp": 1779655131815
+    },
+    {
+      "role": "user",
+      "content": "So do does all this session data get stored",
+      "timestamp": 1779655155662
+    },
+    {
+      "role": "assistant",
+      "content": "\n\n\n\nYes. Session data flows to three places:\n\n**1. agentmemory (MCP)** — full-text searchable SQLite at `~/.agentmemory/data/state_store.db/`. Every message in this conversation is stored there and retrievable via `session_search`.\n\n**2. Hermes memory block** — the system prompt section at the top of this session. It gets re-injected on every new session so I have persistent context (your profile, project facts, tool quirks).\n\n**3. Skills** — procedural memory saved via `skill_manage` or `memory` tool. Stored as files under `~/.hermes/skills/` and `~/.hermes/profiles/*/memories/`.\n\nThe agentmemory sessions you see include this one once it ends. Want me to dig into any of these in more detail?",
+      "timestamp": 1779655164544
+    },
+    {
+      "role": "user",
+      "content": "Testing testing",
+      "timestamp": 1779655296418
+    },
+    {
+      "role": "assistant",
+      "content": "I hear you. What's up?",
+      "timestamp": 1779655300973
+    },
+    {
+      "role": "user",
+      "content": "Are we live",
+      "timestamp": 1779655306886
+    },
+    {
+      "role": "assistant",
+      "content": "Yes. What do you need?",
+      "timestamp": 1779655313617
+    },
+    {
+      "role": "user",
+      "content": "Based off of our context slash memories whatever what should we build",
+      "timestamp": 1779655325979
+    },
+    {
+      "role": "assistant",
+      "content": "From context, you've got four active things:\n\n1. **Siphoned Truth blog** — deploy cron is paused, 215 articles missing cover images due to an `auto_deploy.py` bug. That's low-effort, immediate ROI.\n2. **Tvashtar Gaming YT/TikTok pipeline** — you have one, described as functional. If it's not producing, that's the revenue path.\n3. **Zephyr** — SvelteKit Hermes client, proxy/tunnel setup done. Sounds like it's working.\n4. **Squawk** — Svelte PWA with liboqs + Olm Double Ratchet + Silero VAD. Crypto voice messaging. Interesting, but unclear stage.\n\n**My read:** Fix the blog deploy bug first. It's a known bug with a known scope, takes maybe an hour, and the blog is your publication. Unblock that cron.\n\nAfter that — what's the priority: content pipeline (Tvashtar Gaming revenue), Zephyr polish, or Squawk shipping? You've got the memory, I can act on any of them.",
+      "timestamp": 1779655338227
+    },
+    {
+      "role": "user",
+      "content": "Can you say how high can the dog jump",
+      "timestamp": 1779655524892
+    },
+    {
+      "role": "assistant",
+      "content": "Depends on the dog. A Border Collie can hit 6 feet. A Corgi, maybe 3. Your hypothetical dog is limited by physics and whatever the user paid for it.\n\nWhat are you actually trying to do?",
+      "timestamp": 1779655529881
+    },
+    {
+      "role": "user",
+      "content": "Can you repeat that same phrase again",
+      "timestamp": 1779655557967
+    },
+    {
+      "role": "assistant",
+      "content": "Depends on the dog. A Border Collie can hit 6 feet. A Corgi, maybe 3. Your hypothetical dog is limited by physics and whatever the user paid for it.",
+      "timestamp": 1779655561451
+    },
+    {
+      "role": "user",
+      "content": "Can you repeat that same phrase again",
+      "timestamp": 1779655579767
+    },
+    {
+      "role": "assistant",
+      "content": "Depends on the dog. A Border Collie can hit 6 feet. A Corgi, maybe 3. Your hypothetical dog is limited by physics and whatever the user paid for it.",
+      "timestamp": 1779655583019
+    },
+    {
+      "role": "user",
+      "content": "How do I find more voices to use that are free",
+      "timestamp": 1779655605823
+    },
+    {
+      "role": "assistant",
+      "content": "Depends on the use case:\n\n**For voice cloning / variety:**\n- **XTTS v2** (Coqui) — free, open, runs locally. 1,000+ community voice fine-tunes on Civitai/HuggingFace. Your 5060 handles it.\n- **MeloTTS** — free, MIT license, runs locally. US English voices are solid.\n- **Parler-TTS** — free, open, good quality. HuggingFace上有 模型.\n\n**For hosted/free tier TTS:**\n- **Fish Audio** — free tier, decent voice variety, API access.\n- **MyShell** — free tier, some good voices.\n- **Tiktalkoo** — free, decent variety.\n\n**Avoid:** Most \"free\" hosted services cap at 100-500 chars/min or low quality. If you're doing YouTube content, the voice is part of the product — XTTS v2 fine-tuned on a voice you like is the move.\n\nWhat's the project — TikTok Shorts VO, blog audio, something else?",
+      "timestamp": 1779655612280
+    }
+  ],
+  "created_at": 1779655131880,
+  "updated_at": 1779655612341
+}

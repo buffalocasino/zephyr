@@ -1,0 +1,28 @@
+{
+  "id": "mpm31ppdhipg",
+  "title": "Oh damn see this is way nicer",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Oh damn see this is way nicer",
+      "timestamp": 1779762202759
+    },
+    {
+      "role": "assistant",
+      "content": "Got a link to what you're referring to? I'm not seeing the prior context here — might need the URL or a refresh on what you're looking at.",
+      "timestamp": 1779762209315
+    },
+    {
+      "role": "user",
+      "content": "Oh can you hear me are you still working",
+      "timestamp": 1779766543201
+    },
+    {
+      "role": "assistant",
+      "content": "Yep, I'm here. Still working. What's up?",
+      "timestamp": 1779766549084
+    }
+  ],
+  "created_at": 1779766549151,
+  "updated_at": 1779766549151
+}

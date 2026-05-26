@@ -1,0 +1,18 @@
+{
+  "id": "mpm9lvvrdkrh",
+  "title": "Give me a 2-minute mindfulness break",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Give me a 2-minute mindfulness break",
+      "timestamp": 1779777562023
+    },
+    {
+      "role": "assistant",
+      "content": "**2-Minute Mindfulness Break**\n\n---\n\n**0:00 — Breath awareness**\n\nSit however you're sitting. Let your eyes soften or close. Bring attention to the breath — no need to change it, just notice it. The cool inhale, the warm exhale. When your mind wanders (and it will), which it will — just note it and come back. One breath at a time.\n\n---\n\n**0:45 — Body scan**\n\nLet awareness move through the body, top to bottom. Scalp, forehead, jaw — notice if you're holding tension there. Shoulders. Hands. Lower back — a common stash spot for stress. Legs. Feet. No agenda, just noticing. Where you find tightness, invite it to soften. Don't force — just acknowledge.\n\n---\n\n**1:15 — Open awareness**\n\nLet go of tracking the breath or body. Just be with what's here — sounds in the room, the weight of your body in the chair, the quality of light through your eyelids. Nothing to fix. Nothing to do. Just present.\n\n---\n\n**1:45 — Gentle return**\n\nWiggle your fingers and toes. Take one deeper breath — full inhale, full exhale. When you're ready, let your eyes open. You're back.\n\n---\n\nThat's it. Two minutes. You just gave your nervous system a little break from the grind.",
+      "timestamp": 1779777581777
+    }
+  ],
+  "created_at": 1779777581901,
+  "updated_at": 1779777581901
+}
